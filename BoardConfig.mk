@@ -50,14 +50,14 @@ BOARD_KERNEL_CMDLINE := androidboot.hardware=qcom \
     lpm_levels.sleep_disabled=1 \
     video=vfb:640x400,bpp=32,memsize=3072000 \
     msm_rtb.filter=0x237 \
-    ervice_locator.enable=1 \
+    service_locator.enable=1 \
     androidboot.usbcontroller=a600000.dwc3 \
     swiotlb=2048 \
     loop.max_part=7 \
     cgroup.memory=nokmem,nosocket \
     reboot=panic_warm \
-    buildid=EDO-1.0.1-201109-1152 \
-    zram.backend=z3fold \
+    buildproduct=pdx206 \
+    buildid=EDO-2.2.0-221003-1451 \
     androidboot.selinux=permissive
 
 BOARD_KERNEL_BASE := 0x00000000
@@ -70,7 +70,14 @@ BOARD_DTB_OFFSET           := 0x01f00000
 TARGET_KERNEL_ARCH := arm64
 TARGET_KERNEL_HEADER_ARCH := arm64
 BOARD_KERNEL_IMAGE_NAME := Image
-TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/$(PRODUCT_RELEASE_NAME)/Image.gz
+TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/$(PRODUCT_RELEASE_NAME)/kernel
+
+# Kernel dtb
+TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilt/$(PRODUCT_RELEASE_NAME)/dtb
+
+# Kernel dtbo
+BOARD_INCLUDE_RECOVERY_DTBO := true
+BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/$(PRODUCT_RELEASE_NAME)/recovery_dtbo
 
 BOARD_MKBOOTIMG_ARGS += --base $(BOARD_KERNEL_BASE)
 BOARD_MKBOOTIMG_ARGS += --pagesize $(BOARD_KERNEL_PAGESIZE)
@@ -80,13 +87,6 @@ BOARD_MKBOOTIMG_ARGS += --kernel_offset $(BOARD_KERNEL_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --second_offset $(BOARD_KERNEL_SECOND_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --dtb $(TARGET_PREBUILT_DTB)
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
-
-# Kernel dtb
-TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilt/$(PRODUCT_RELEASE_NAME)/dtb.img
-
-# Kenel dtbo
-BOARD_INCLUDE_RECOVERY_DTBO := true
-BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/$(PRODUCT_RELEASE_NAME)/dtbo.img
 
 #A/B
 BOARD_USES_RECOVERY_AS_BOOT := false
@@ -186,4 +186,5 @@ TW_EXCLUDE_APEX := true
 TW_HAS_EDL_MODE := false
 TW_SUPPORT_INPUT_AIDL_HAPTICS :=true
 TW_BACKUP_EXCLUSIONS := /data/fonts
+TW_LOAD_VENDOR_MODULES := "sec_touchscreen.ko last_logs.ko lcd.ko texfat.ko et580-int.ko flash_led.ko"
 
