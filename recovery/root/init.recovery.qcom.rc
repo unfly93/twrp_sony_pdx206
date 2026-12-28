@@ -46,6 +46,7 @@ on boot
 
 on property:twrp.modules.loaded=true
     write /sys/devices/virtual/sec/tsp/after_work 1
+    start touch_fix
 
 on property:vendor.sys.listeners.registered=true
     start keymaster-4-0
@@ -73,4 +74,11 @@ service vendor.qti.vibrator /vendor/bin/hw/vendor.qti.hardware.vibrator.service
     class hal
     user system
     group system input
+    seclabel u:r:recovery:s0
+
+service touch_fix /system/bin/sh /system/bin/touch_fix.sh
+    user root
+    group root
+    oneshot
+    disabled
     seclabel u:r:recovery:s0
