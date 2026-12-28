@@ -138,7 +138,9 @@ jobs:
           export FOX_REMOVE_AAPT=1
           export FOX_EXCLUDE_NANO_EDITOR=1
 
+          set +e
           source build/envsetup.sh
+          set -e
           lunch twrp_pdx206-eng
           mka adbd recoveryimage
 
