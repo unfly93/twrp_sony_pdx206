@@ -33,6 +33,8 @@ on fs
     chown system drmrpc /dev/qseecom
     chmod 0664 /dev/ion
     chown system system /dev/ion
+    mkdir /data/misc/vold 0770 root root
+    mkdir /data/misc/vold/user_keys 0770 root root
     install_keyring
 
 on init
