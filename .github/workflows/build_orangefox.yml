@@ -129,6 +129,7 @@ jobs:
           export FOX_USE_TWRP_RECOVERY_IMAGE_BUILDER=1
           export OF_NO_TREBLE_COMPATIBILITY_CHECK=1
           export OF_ALLOW_DISABLE_NAVBAR=0
+          export OF_FIX_DECRYPTION_ON_DATA_MEDIA=1
           export FOX_DELETE_AROMAFM=1
           export FOX_DELETE_MAGISK_ADDON=1
           export FOX_DELETE_INITD_ADDON=1
@@ -213,7 +214,7 @@ jobs:
             - **Commit**: `${{ github.sha }}`
             - **Source**: `OrangeFox/sync` (`12.1` / `fox_12.1`)
             - **Kernel / DTB / Modules**: Stock Sony `58.2.A.10.126` (`4.19.157-perf+`, `EDO-2.2.0-221003-1451`) + 6 stock `.ko` modules + aftermarket LCD touch wake fix
-            - **Decryption**: FBEv1 (`TW_USE_FSCRYPT_POLICY := 1`, `OF_FBE_DECRYPTION=1`, stock ROM `/data` compatible)
+            - **Decryption**: FBEv1 (`TW_USE_FSCRYPT_POLICY := 1`, `TW_PREPARE_DATA_MEDIA_EARLY := true`, `OF_FIX_DECRYPTION_ON_DATA_MEDIA=1`, stock ROM `/data` compatible)
             - **`recovery.img` Size**: `${{ steps.meta.outputs.size }}` bytes (verified `< 100,663,296` bytes / 96 MiB)
             - **`recovery.img` SHA-256**: `${{ steps.meta.outputs.sha256 }}`
 
