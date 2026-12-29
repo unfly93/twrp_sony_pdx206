@@ -130,6 +130,7 @@ jobs:
           export OF_NO_TREBLE_COMPATIBILITY_CHECK=1
           export OF_ALLOW_DISABLE_NAVBAR=0
           export OF_FIX_DECRYPTION_ON_DATA_MEDIA=1
+          export FOX_DISABLE_UPDATEZIP=1
           export FOX_DELETE_AROMAFM=1
           export FOX_DELETE_MAGISK_ADDON=1
           export FOX_DELETE_INITD_ADDON=1
@@ -152,13 +153,6 @@ jobs:
 
           cp "${OUT_PRODUCT}/recovery.img" "${GITHUB_WORKSPACE}/output/recovery.img"
 
-          # Collect generated OrangeFox flashable zip if present
-          shopt -s nullglob
-          for z in "${OUT_PRODUCT}"/OrangeFox-*.zip; do
-            cp "$z" "${GITHUB_WORKSPACE}/output/"
-          done
-          shopt -u nullglob
-
           # Enforce 96 MiB (100,663,296 bytes) recovery partition size ceiling
           MAX_SIZE=100663296
           IMG_SIZE=$(stat -c%s "${GITHUB_WORKSPACE}/output/recovery.img")
@@ -173,9 +167,8 @@ jobs:
           echo "Size check PASSED (${HEADROOM} bytes remaining under 96 MiB limit)."
 
           cd "${GITHUB_WORKSPACE}/output"
-          sha256sum * > "${GITHUB_WORKSPACE}/sha256sums.txt"
-          mv "${GITHUB_WORKSPACE}/sha256sums.txt" "${GITHUB_WORKSPACE}/output/sha256sums.txt"
-          cat sha256sums.txt
+          sha256sum recovery.img > recovery.img.sha256
+          cat recovery.img.sha256
 
       - name: Prepare build metadata
         id: meta
@@ -187,7 +180,7 @@ jobs:
           else
             TAG="ofox-pdx206-${BUILD_DATE}-${SHORT_SHA}"
           fi
-          SHA256=$(grep ' recovery.img$' "${GITHUB_WORKSPACE}/output/sha256sums.txt" | awk '{print $1}')
+          SHA256=$(awk '{print $1}' "${GITHUB_WORKSPACE}/output/recovery.img.sha256")
           SIZE=$(stat -c%s "${GITHUB_WORKSPACE}/output/recovery.img")
           echo "build_date=${BUILD_DATE}" >> "$GITHUB_OUTPUT"
           echo "short_sha=${SHORT_SHA}" >> "$GITHUB_OUTPUT"
