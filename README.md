@@ -1,59 +1,45 @@
-# unified twrp for edo platform
+# TWRP 12.1 Device Tree for Sony Xperia 5 II (`pdx206` / `XQ-AS72`)
 
-## Features
+Stock kernel & stock ROM (`/data` FBEv1) compatible TWRP 12.1 device tree.
 
-Works:
+## Supported Device & Firmware
 
-- ADB
-- Decryption of /data (FBEv2 ONLY)
-- Screen brightness settings
-- Correct screenshot color
-- MTP
-- Flashing (opengapps, roms, images and so on)
-- Backup/Restore
-- Android Support from 10 up to current version
-- Vibration support
+- **Device**: Sony Xperia 5 II (`pdx206` / `XQ-AS72`)
+- **Stock Firmware**: `58.2.A.10.126` (Android 12, kernel `4.19.157-perf+`, `EDO-2.2.0-221003-1451`)
+- **Encryption**: Pure FBEv1 (`/data` on `sda90`, `fileencryption=ice,wrappedkey`, `PRODUCT_SHIPPING_API_LEVEL := 29`, `TW_USE_FSCRYPT_POLICY := 1`, `TW_PREPARE_DATA_MEDIA_EARLY := true`)
 
-## To-do
-- USB OTG
+## Working Features
 
-## Compile
+- ADB & MTP
+- `/data` decryption on stock Android 12 (FBEv1, no Format Data required)
+- Touch screen (stock `sec_touchscreen.ko` + aftermarket LCD wake fix)
+- Stock vendor kernel modules (`sec_touchscreen.ko`, `last_logs.ko`, `lcd.ko`, `texfat.ko`, `et580-int.ko`, `flash_led.ko`)
+- Brightness control & vibration (`vendor.qti.hardware.vibrator.service`)
+- Backup / Restore & ZIP / Image flashing
 
-First checkout minimal twrp with omnirom tree:
+## Build Instructions
 
-```
-repo init -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp -b twrp-12.1
-repo sync
-```
+### Local Build
 
-Then add these projects to .repo/manifest.xml:
+```bash
+repo init --depth=1 -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp -b twrp-12.1
+repo sync -c --no-clone-bundle --no-tags --optimized-fetch --prune --force-sync -j$(nproc --all)
+git clone https://github.com/unfly93/twrp_sony_pdx206 -b stock-twrp device/sony/pdx206
 
-```xml
-<project path="device/sony/pdx206" name="lolipuru/android_twrp_device_sony_pdx206" remote="github" revision="android-12.1" />
-```
-
-Finally execute these:
-
-## Note: This twrp only build for 5 and 1 II, not Xperia Pro due to how expensive device is
-
-```
-. build/envsetup.sh
-lunch twrp_pdx206-eng 
-or lunch twrp_pdx203-eng
+export ALLOW_MISSING_DEPENDENCIES=true
+source build/envsetup.sh
+lunch twrp_pdx206-eng
 mka recoveryimage
 ```
 
-To test it:
+### GitHub Actions
 
+Automated builds are configured in `.github/workflows/build_twrp.yml` (`workflow_dispatch`).
+
+## Flash Instructions
+
+```bash
+fastboot flash recovery twrp-12.1-pdx206-stock-1.0.0.img
 ```
-fastboot flash out/target/product/pdx206/recovery.img
-or fastboot flash out/target/product/pdx203/recovery.img
-```
 
-## Other Sources
-
-
-## Thanks
-- [sekaiacg](https://github.com/sekaiacg/device_xiaomi_alioth-TWRP/) for twrp base
-- [ShirokaneShizuku](https://github.com/ShirokaneShizuku) for initial bringup
-- [hellobbn](https://github.com/hellobbn/) for kernel source
+> Only flash the `recovery` partition. Do NOT modify `boot` or `dtbo`.
